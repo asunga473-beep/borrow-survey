@@ -1,56 +1,47 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Survey admin</title><script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style type="text/tailwindcss">
-body{@apply min-h-screen bg-gradient-to-b from-teal-50 to-slate-50 text-slate-700 antialiased;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
-main{@apply mx-auto max-w-2xl px-5 py-12}
-main.wide{@apply max-w-5xl}
-h1{@apply text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-3}
-h2{@apply text-lg font-semibold text-slate-900 mb-4}
-p{@apply leading-relaxed my-3} ol{@apply list-decimal pl-5 space-y-2} ul{@apply list-disc pl-5 space-y-1}
-.card{@apply mt-6 rounded-3xl bg-white p-6 sm:p-8 shadow-xl shadow-teal-900/5 ring-1 ring-slate-100}
-.in{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}
-.track{@apply mt-8 h-2 overflow-hidden rounded-full bg-teal-100}.track i{@apply block h-full rounded-full bg-teal-500 transition-all duration-500}
-label.opt{@apply my-3 flex cursor-pointer items-center gap-3 rounded-2xl border border-slate-200 px-4 py-3.5 transition hover:border-teal-400 hover:bg-teal-50/50}
-label.opt:has(:checked){@apply border-teal-500 bg-teal-50 text-teal-900 ring-2 ring-teal-500/20}
-input,textarea{accent-color:#0d9488}
-textarea,.field{@apply my-2 w-full rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-500/15}
-.scale{@apply mt-2 mb-6 flex gap-2}.scale label{@apply flex-1 cursor-pointer text-center}
-.scale input{@apply sr-only}.scale span{@apply block rounded-xl border border-slate-200 py-2.5 transition hover:border-teal-400}
-.scale :checked+span{@apply border-teal-600 bg-teal-600 text-white shadow-md}.scale :focus-visible+span{@apply ring-4 ring-amber-300}
-button{@apply rounded-full bg-teal-600 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-teal-700 focus-visible:ring-4 focus-visible:ring-teal-300 disabled:opacity-50}
-button.ghost{@apply border border-slate-200 bg-white text-slate-600 hover:bg-slate-50}
-.row{@apply mt-6 flex flex-wrap justify-between gap-3}
-.scroll{@apply mt-4 overflow-x-auto rounded-2xl ring-1 ring-slate-100}table{@apply w-full text-sm}
-th{@apply bg-slate-50 px-4 py-3 text-right font-semibold}td{@apply border-t border-slate-100 px-4 py-3 text-right}th:first-child,td:first-child{@apply text-left}
-figure{@apply mt-6}figcaption{@apply mb-3 text-sm font-semibold text-slate-500}.chart{@apply relative h-64}
-.stats{@apply mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4}.stat{@apply rounded-3xl bg-white p-5 ring-1 ring-slate-100 shadow-lg shadow-teal-900/5}.stat b{@apply mt-1 block text-lg leading-snug text-teal-700}
+body{@apply m-0 min-h-screen text-neutral-600 antialiased;background:#e4e4e6;font-family:Inter,system-ui,sans-serif}
+h1{@apply mb-2 text-2xl font-semibold tracking-tight text-neutral-900}h2{@apply mb-4 text-base font-semibold text-neutral-900}
+p{@apply my-3 text-sm leading-relaxed}ol{@apply list-decimal space-y-2 pl-5 text-sm}ul{@apply list-disc space-y-1 pl-5 text-sm}
+.split{@apply grid gap-2 overflow-hidden rounded-3xl bg-white p-2 shadow-2xl md:grid-cols-2;min-height:640px}
+.side{@apply mx-auto flex w-full max-w-sm flex-col justify-center px-4 py-8}
+.logo{@apply mb-5 flex justify-center}.logo i{@apply h-8 w-8 rounded-full}.logo i+i{@apply -ml-3 mt-2}
+.logo i:first-child{background:#c9b2ee}.logo i+i{background:rgba(247,190,226,.8)}
+.art{@apply relative hidden overflow-hidden rounded-3xl md:block;background:url("art.jpg") center/cover,radial-gradient(circle at 38% 40%,rgba(201,178,238,.95) 0 22%,transparent 48%),radial-gradient(circle at 66% 58%,rgba(247,190,226,.9) 0 18%,transparent 46%),radial-gradient(circle at 70% 18%,#fff,transparent 45%),linear-gradient(165deg,#f4f4f5,#a1a1aa 72%,#52525b)}
+.glass{@apply absolute inset-x-3 bottom-3 rounded-2xl border border-white/30 p-4 text-sm text-white backdrop-blur-xl;background:rgba(24,24,27,.35)}
+.back{@apply absolute -left-1 -top-1 z-10 flex h-14 w-14 items-center justify-center rounded-full bg-neutral-100 text-xl text-neutral-500;box-shadow:0 0 0 8px #fff}
+label{@apply text-xs font-medium text-neutral-900}
+input,textarea{font-size:16px;accent-color:#18181b}
+textarea,.field{@apply mb-3 mt-1 w-full rounded-lg border border-neutral-200 bg-white px-3 py-2.5 shadow-sm outline-none focus:border-neutral-900 focus:ring-4 focus:ring-purple-100}
+button{@apply rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition hover:bg-neutral-700 focus-visible:ring-4 focus-visible:ring-purple-200 disabled:opacity-50}
+button.ghost{@apply border border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50}
+.row{@apply mt-5 flex flex-wrap justify-between gap-2}#next{@apply ml-auto}
+.track{@apply mb-6 h-1.5 overflow-hidden rounded-full bg-neutral-100}.track i{@apply block h-full rounded-full transition-all duration-500;background:linear-gradient(90deg,#c9b2ee,#f7bee2)}
+label.opt{@apply my-2 flex cursor-pointer items-center gap-3 rounded-lg border border-neutral-200 px-3 py-3 text-sm shadow-sm hover:border-neutral-400}
+label.opt:has(:checked){@apply border-neutral-900 bg-purple-50}
+.scale{@apply mb-4 mt-1 flex gap-1.5}.scale label{@apply flex-1 cursor-pointer text-center}.scale input{@apply sr-only}
+.scale span{@apply block rounded-lg border border-neutral-200 py-2}.scale :checked+span{@apply border-neutral-900 bg-neutral-900 text-white}.scale :focus-visible+span{@apply ring-4 ring-purple-200}
+.in{animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+main{@apply mx-auto max-w-5xl p-3 md:py-10}
+.card{@apply mt-4 rounded-2xl bg-white p-5 sm:p-7}#form.card{@apply mt-0 p-0}#login{@apply mt-0 p-2}
+.stats{@apply my-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4}.stat{@apply rounded-2xl border border-white p-4 text-xs backdrop-blur-xl;background:linear-gradient(135deg,rgba(201,178,238,.45),rgba(247,190,226,.35))}.stat b{@apply mt-1 block text-base text-neutral-900}
+.scroll{@apply mt-3 overflow-x-auto rounded-xl border border-neutral-200}table{@apply w-full text-sm}th{@apply bg-neutral-50 px-3 py-2 text-right}td{@apply border-t border-neutral-100 px-3 py-2 text-right}th:first-child,td:first-child{@apply text-left}
+figure{@apply mt-5}figcaption{@apply mb-2 text-xs font-medium}.chart{@apply relative h-64}
+#msg{@apply text-center text-rose-600}
 [hidden]{display:none!important}
-@media print{body{background:#fff}.row{display:none}figure,table,.stat{break-inside:avoid}.card,.stat{box-shadow:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-body{background:#f6f3fb;color:#4a4668}h1,h2{color:#2f2b4a}
-button{background:#6f61c0}button:hover{background:#5d50ab}button.ghost{@apply text-slate-600}button.ghost:hover{background:#f1eefb}
-.track{background:#fff}.track i{background:#6f61c0}
-label.opt:hover{background:#f7f5fd;border-color:#a99de0}label.opt:has(:checked){background:#ece8fb;border-color:#6f61c0;color:#2f2b4a;box-shadow:none}
-.scale :checked+span{background:#6f61c0;border-color:#6f61c0}.field:focus{border-color:#8b7dd4;box-shadow:0 0 0 4px #ece8fb}
-.stat b{color:#5d50ab}
-main.survey{@apply grid max-w-5xl gap-6 md:grid-cols-5 md:items-start md:py-16}
-aside{@apply rounded-3xl p-8 md:col-span-2 md:self-stretch;background:linear-gradient(160deg,#e4dcfa,#fde3d8)}
-aside h1{@apply text-3xl}
-.survey .card{@apply mt-0 md:col-span-3;min-height:28rem}
-.coins{@apply mt-10 flex items-end gap-3;height:96px}.coins i{width:44px;border-radius:10px;background:repeating-linear-gradient(#fff 0 9px,#c9bdf0 9px 12px)}
-main.wide.login{@apply flex min-h-screen max-w-md flex-col justify-center}
-#login{@apply mt-0 p-0 overflow-hidden}
-#login header{@apply px-8 py-7 text-center;background:linear-gradient(120deg,#e4dcfa,#fde3d8)}#login header h1{@apply m-0 text-2xl}#login header p{@apply m-0 text-sm}
-#login .body{@apply px-8 py-7}#login label{@apply block text-sm font-semibold}#login button{@apply mt-4 w-full}
-#msg{@apply text-sm text-rose-600}
+@media print{body{background:#fff}.row{display:none}figure,table,.stat{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <main class="wide">
-<form class="card" id="login" hidden>
-<header><h1>Admin sign in</h1><p>Borrowing decisions survey</p></header>
-<div class="body"><label for="email">Email</label><input class="field" id="email" type="email" autocomplete="username" required>
-<label for="pw">Password</label><input class="field" id="pw" type="password" autocomplete="current-password" required>
-<button>Sign in</button><p id="msg" role="alert"></p></div></form>
+<form id="login" class="split" hidden>
+<div class="side"><div class="logo" aria-hidden="true"><i></i><i></i></div><h1 class="text-center">Sign into your account</h1>
+<p class="text-center">Survey results are waiting.</p>
+<label for="email">Email</label><input class="field" id="email" type="email" placeholder="Enter your email" autocomplete="username" required>
+<label for="pw">Password</label><input class="field" id="pw" type="password" placeholder="••••••••" autocomplete="current-password" required>
+<button class="mt-2">Sign in</button><p id="msg" role="alert"></p></div>
+<div class="art"><a class="back" href="./" aria-label="Back to the survey">&larr;</a><div class="glass">Analysis and conclusions from the borrowing decisions survey. Admin access only.</div></div></form>
 <div id="dash" hidden>
 <h1>Borrowing decisions: survey report</h1>
 <div class="row"><button id="refresh">Refresh</button><button class="ghost" onclick="print()">Print or save as PDF</button><button class="ghost" id="csv">Download CSV</button><button class="ghost" id="out">Sign out</button></div>
@@ -106,7 +97,7 @@ function render(){
     section("Comments from respondents", rows.some(r=>r.comment) ? "<ul>"+rows.filter(r=>r.comment).map(r=>`<li>${esc(r.comment)}</li>`).join("")+"</ul>" : "<p>No comments yet.</p>");
 
   const draw = (id,labels,data,max) => charts.push(new Chart($("ch_"+id), { type:"bar",
-    data:{ labels, datasets:[{ data, backgroundColor:"#14b8a6", borderRadius:8, maxBarThickness:22 }] },
+    data:{ labels:labels.map(l=>innerWidth<640 ? l.match(/.{1,16}(\s|$)|\S+(\s|$)/g).map(t=>t.trim()) : l), datasets:[{ data, backgroundColor:"#a58bd6", borderRadius:8, maxBarThickness:22 }] },
     options:{ indexAxis:"y", animation:false, maintainAspectRatio:false, plugins:{ legend:{ display:false } },
       scales:{ x:{ beginAtZero:true, max, ticks:max?{}:{ precision:0 }, title:{ display:true, text:max?"Mean rating":"Number of responses" } }, y:{ grid:{ display:false } } } } }));
   Object.keys(titles).forEach(id=>draw(id, C[id].map(x=>x[0]), C[id].map(x=>x[1])));
@@ -129,7 +120,11 @@ async function load(){
 }
 $("login").onsubmit = async e => { e.preventDefault(); const { error } = await db.auth.signInWithPassword({ email:$("email").value, password:$("pw").value }); $("msg").textContent = error ? error.message : ""; load(); };
 $("refresh").onclick = load;
-$("out").onclick = async () => { await db.auth.signOut(); rows = []; $("report").innerHTML = ""; load(); };
+$("out").onclick = async () => {
+  await db.auth.signOut({ scope:"local" }).catch(()=>{});
+  Object.keys(localStorage).filter(k=>k.startsWith("sb-")).forEach(k=>localStorage.removeItem(k));
+  location.reload();
+};
 $("csv").onclick = () => {
   if (!rows.length) return;
   const cell = v => { let s = String(v ?? ""); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g,'""')}"`; };
