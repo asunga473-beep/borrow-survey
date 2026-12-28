@@ -1,12 +1,58 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Survey admin</title><link rel="stylesheet" href="style.css"></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Survey admin</title><script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style type="text/tailwindcss">
+body{@apply min-h-screen bg-gradient-to-b from-teal-50 to-slate-50 text-slate-700 antialiased;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+main{@apply mx-auto max-w-2xl px-5 py-12}
+main.wide{@apply max-w-5xl}
+h1{@apply text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-3}
+h2{@apply text-lg font-semibold text-slate-900 mb-4}
+p{@apply leading-relaxed my-3} ol{@apply list-decimal pl-5 space-y-2} ul{@apply list-disc pl-5 space-y-1}
+.card{@apply mt-6 rounded-3xl bg-white p-6 sm:p-8 shadow-xl shadow-teal-900/5 ring-1 ring-slate-100}
+.in{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.track{@apply mt-8 h-2 overflow-hidden rounded-full bg-teal-100}.track i{@apply block h-full rounded-full bg-teal-500 transition-all duration-500}
+label.opt{@apply my-3 flex cursor-pointer items-center gap-3 rounded-2xl border border-slate-200 px-4 py-3.5 transition hover:border-teal-400 hover:bg-teal-50/50}
+label.opt:has(:checked){@apply border-teal-500 bg-teal-50 text-teal-900 ring-2 ring-teal-500/20}
+input,textarea{accent-color:#0d9488}
+textarea,.field{@apply my-2 w-full rounded-2xl border border-slate-200 px-4 py-3 outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-500/15}
+.scale{@apply mt-2 mb-6 flex gap-2}.scale label{@apply flex-1 cursor-pointer text-center}
+.scale input{@apply sr-only}.scale span{@apply block rounded-xl border border-slate-200 py-2.5 transition hover:border-teal-400}
+.scale :checked+span{@apply border-teal-600 bg-teal-600 text-white shadow-md}.scale :focus-visible+span{@apply ring-4 ring-amber-300}
+button{@apply rounded-full bg-teal-600 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-teal-700 focus-visible:ring-4 focus-visible:ring-teal-300 disabled:opacity-50}
+button.ghost{@apply border border-slate-200 bg-white text-slate-600 hover:bg-slate-50}
+.row{@apply mt-6 flex flex-wrap justify-between gap-3}
+.scroll{@apply mt-4 overflow-x-auto rounded-2xl ring-1 ring-slate-100}table{@apply w-full text-sm}
+th{@apply bg-slate-50 px-4 py-3 text-right font-semibold}td{@apply border-t border-slate-100 px-4 py-3 text-right}th:first-child,td:first-child{@apply text-left}
+figure{@apply mt-6}figcaption{@apply mb-3 text-sm font-semibold text-slate-500}.chart{@apply relative h-64}
+.stats{@apply mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4}.stat{@apply rounded-3xl bg-white p-5 ring-1 ring-slate-100 shadow-lg shadow-teal-900/5}.stat b{@apply mt-1 block text-lg leading-snug text-teal-700}
+[hidden]{display:none!important}
+@media print{body{background:#fff}.row{display:none}figure,table,.stat{break-inside:avoid}.card,.stat{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{background:#f6f3fb;color:#4a4668}h1,h2{color:#2f2b4a}
+button{background:#6f61c0}button:hover{background:#5d50ab}button.ghost{@apply text-slate-600}button.ghost:hover{background:#f1eefb}
+.track{background:#fff}.track i{background:#6f61c0}
+label.opt:hover{background:#f7f5fd;border-color:#a99de0}label.opt:has(:checked){background:#ece8fb;border-color:#6f61c0;color:#2f2b4a;box-shadow:none}
+.scale :checked+span{background:#6f61c0;border-color:#6f61c0}.field:focus{border-color:#8b7dd4;box-shadow:0 0 0 4px #ece8fb}
+.stat b{color:#5d50ab}
+main.survey{@apply grid max-w-5xl gap-6 md:grid-cols-5 md:items-start md:py-16}
+aside{@apply rounded-3xl p-8 md:col-span-2 md:self-stretch;background:linear-gradient(160deg,#e4dcfa,#fde3d8)}
+aside h1{@apply text-3xl}
+.survey .card{@apply mt-0 md:col-span-3;min-height:28rem}
+.coins{@apply mt-10 flex items-end gap-3;height:96px}.coins i{width:44px;border-radius:10px;background:repeating-linear-gradient(#fff 0 9px,#c9bdf0 9px 12px)}
+main.wide.login{@apply flex min-h-screen max-w-md flex-col justify-center}
+#login{@apply mt-0 p-0 overflow-hidden}
+#login header{@apply px-8 py-7 text-center;background:linear-gradient(120deg,#e4dcfa,#fde3d8)}#login header h1{@apply m-0 text-2xl}#login header p{@apply m-0 text-sm}
+#login .body{@apply px-8 py-7}#login label{@apply block text-sm font-semibold}#login button{@apply mt-4 w-full}
+#msg{@apply text-sm text-rose-600}
+</style></head><body>
 <main class="wide">
-<h1>Borrowing decisions: survey report</h1>
-<form class="card" id="login">
-<input class="field" id="email" type="email" placeholder="Admin email" required>
-<input class="field" id="pw" type="password" placeholder="Password" required>
-<button>Sign in</button><p id="msg" role="alert"></p></form>
+<form class="card" id="login" hidden>
+<header><h1>Admin sign in</h1><p>Borrowing decisions survey</p></header>
+<div class="body"><label for="email">Email</label><input class="field" id="email" type="email" autocomplete="username" required>
+<label for="pw">Password</label><input class="field" id="pw" type="password" autocomplete="current-password" required>
+<button>Sign in</button><p id="msg" role="alert"></p></div></form>
 <div id="dash" hidden>
+<h1>Borrowing decisions: survey report</h1>
 <div class="row"><button id="refresh">Refresh</button><button class="ghost" onclick="print()">Print or save as PDF</button><button class="ghost" id="csv">Download CSV</button><button class="ghost" id="out">Sign out</button></div>
 <div id="report"></div></div>
 </main>
@@ -41,6 +87,7 @@ function render(){
   const freq = id => figure(id,titles[id]) + table(["Answer","Frequency","Percent"], C[id].map(([o,v])=>[o,v,pct(v)]));
 
   $("report").innerHTML =
+    `<div class="stats">${[["Responses",N],["Top source",lead(C.source)],["Top factor",F[0].t],["Top barrier answer",lead(C.barrier)]].map(([k,v])=>`<div class="stat">${k}<b>${esc(v)}</b></div>`).join("")}</div>` +
     `<p>Total responses: ${N}. Report date: ${new Date().toLocaleDateString("en-PH",{dateStyle:"long"})}.</p>` +
     (N<30 ? `<p><b>Preliminary results.</b> Fewer than 30 responses have been collected, so percentages can change considerably.</p>` : "") +
     section("1. Profile of respondents", `<p>The largest respondent group is ${share("role")}.</p>` + freq("role")) +
@@ -59,7 +106,7 @@ function render(){
     section("Comments from respondents", rows.some(r=>r.comment) ? "<ul>"+rows.filter(r=>r.comment).map(r=>`<li>${esc(r.comment)}</li>`).join("")+"</ul>" : "<p>No comments yet.</p>");
 
   const draw = (id,labels,data,max) => charts.push(new Chart($("ch_"+id), { type:"bar",
-    data:{ labels, datasets:[{ data, backgroundColor:"#1f4e79", maxBarThickness:24 }] },
+    data:{ labels, datasets:[{ data, backgroundColor:"#14b8a6", borderRadius:8, maxBarThickness:22 }] },
     options:{ indexAxis:"y", animation:false, maintainAspectRatio:false, plugins:{ legend:{ display:false } },
       scales:{ x:{ beginAtZero:true, max, ticks:max?{}:{ precision:0 }, title:{ display:true, text:max?"Mean rating":"Number of responses" } }, y:{ grid:{ display:false } } } } }));
   Object.keys(titles).forEach(id=>draw(id, C[id].map(x=>x[0]), C[id].map(x=>x[1])));
@@ -67,6 +114,7 @@ function render(){
 }
 async function load(){
   const { data:{ session } } = await db.auth.getSession();
+  document.querySelector("main").classList.toggle("login", !session);
   $("login").hidden = !!session; $("dash").hidden = !session;
   if (!session) return;
   const { data:ok } = await db.rpc("is_admin");
