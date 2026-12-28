@@ -18,19 +18,19 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let rows = [];
 const count = (list,q) => q.o.map(o=>[o, list.filter(r=>r[q.id]===o).length]).sort((x,y)=>y[1]-x[1]);
-const top = c => c.filter(x=>x[1]===c[0][1]).map(x=>x[0]).join(" and ");
+const lead = c => c.filter(x=>x[1]===c[0][1]).map(x=>x[0]).join(" and ");
 const pct = v => Math.round(v/rows.length*100) + "%";
 const bar = (label,text,w) => `<div class="bar"><div><span>${esc(label)}</span><b>${text}</b></div><div class="track"><i style="width:${w}%"></i></div></div>`;
 const card = (title,body) => `<section class="card"><h2>${title}</h2>${body}</section>`;
-
+ 
 function render(){
   const N = rows.length;
   if (!N) return $("report").innerHTML = card("No responses yet","<p>Share your survey link, then press Refresh.</p>");
   const Q = Object.fromEntries(QUESTIONS.map(q=>[q.id,q]));
   const means = Object.entries(Q.ratings.scale).map(([k,t])=>[t, rows.reduce((s,r)=>s+r[k],0)/N]).sort((x,y)=>y[1]-x[1]);
   const C = Object.fromEntries(QUESTIONS.filter(q=>q.o).map(q=>[q.id,count(rows,q)]));
-  const say = id => `<b>${top(C[id])}</b> (${pct(C[id][0][1])}${C[id].filter(x=>x[1]===C[id][0][1]).length>1?" each":""})`;
-  const byRole = Q.role.o.map(role=>{ const g = rows.filter(r=>r.role===role); if(!g.length) return ""; const c = count(g,Q.source); return `<li>${role} (n=${g.length}): ${top(c)}</li>`; }).join("");
+  const say = id => `<b>${lead(C[id])}</b> (${pct(C[id][0][1])}${C[id].filter(x=>x[1]===C[id][0][1]).length>1?" each":""})`;
+  const byRole = Q.role.o.map(role=>{ const g = rows.filter(r=>r.role===role); if(!g.length) return ""; const c = count(g,Q.source); return `<li>${role} (n=${g.length}): ${lead(c)}</li>`; }).join("");
   const analysis = `<ul><li>Most common first source of capital: ${say("source")}.</li>
     <li>Most common purpose: ${say("purpose")}.</li>
     <li>Most common way of deciding: ${say("decider")}.</li>
@@ -38,7 +38,7 @@ function render(){
     <li>Highest rated factor: <b>${means[0][0]}</b> (${means[0][1].toFixed(2)} of 5). Lowest: <b>${means.at(-1)[0]}</b> (${means.at(-1)[1].toFixed(2)}).</li>
     <li>Most common barrier: ${say("barrier")}.</li></ul><p>First source by respondent type:</p><ul>${byRole}</ul>`;
   const conclusion = `${N<30?`<p><b>Preliminary:</b> only ${N} response(s). Aim for at least 30 before reporting these.</p>`:""}
-    <p>Among these ${N} respondents, the leading first choice for capital is ${top(C.source)}. ${means[0][0]} received the highest average importance, and the most reported barrier answer is ${top(C.barrier)}. The usual decision process is: ${top(C.decider).toLowerCase()}.</p>
+    <p>Among these ${N} respondents, the leading first choice for capital is ${lead(C.source)}. ${means[0][0]} received the highest average importance, and the most reported barrier answer is ${lead(C.barrier)}. The usual decision process is: ${lead(C.decider).toLowerCase()}.</p>
     <p>Suggested action: lenders and advisers serving this group should address ${means[0][0].toLowerCase()} first and explain it clearly before a borrower commits.</p>
     <p>These findings describe the people who answered and may not apply to the wider population.</p>`;
   $("report").innerHTML = card(`${N} response(s): analysis`, analysis) + card("Conclusions", conclusion)
@@ -73,3 +73,4 @@ $("csv").onclick = () => {
 };
 load();
 </script></body></html>
+ 
