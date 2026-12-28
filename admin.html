@@ -1,50 +1,69 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Survey admin</title><link rel="stylesheet" href="style.css"></head><body>
 <main class="wide">
-<h1>Survey results</h1>
+<h1>Borrowing decisions: survey report</h1>
 <form class="card" id="login">
 <input class="field" id="email" type="email" placeholder="Admin email" required>
 <input class="field" id="pw" type="password" placeholder="Password" required>
 <button>Sign in</button><p id="msg" role="alert"></p></form>
 <div id="dash" hidden>
-<div class="row"><button id="refresh">Refresh</button><button class="ghost" id="csv">Download CSV</button><button class="ghost" id="out">Sign out</button></div>
+<div class="row"><button id="refresh">Refresh</button><button class="ghost" onclick="print()">Print or save as PDF</button><button class="ghost" id="csv">Download CSV</button><button class="ghost" id="out">Sign out</button></div>
 <div id="report"></div></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
 <script src="config.js"></script>
 <script>
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let rows = [];
+let rows = [], charts = [];
 const count = (list,q) => q.o.map(o=>[o, list.filter(r=>r[q.id]===o).length]).sort((x,y)=>y[1]-x[1]);
 const lead = c => c.filter(x=>x[1]===c[0][1]).map(x=>x[0]).join(" and ");
-const pct = v => Math.round(v/rows.length*100) + "%";
-const bar = (label,text,w) => `<div class="bar"><div><span>${esc(label)}</span><b>${text}</b></div><div class="track"><i style="width:${w}%"></i></div></div>`;
-const card = (title,body) => `<section class="card"><h2>${title}</h2>${body}</section>`;
- 
+const pct = (v,n=rows.length) => (v/n*100).toFixed(1) + "%";
+const avg = (list,k) => list.reduce((s,r)=>s+r[k],0)/list.length;
+const table = (head,body) => `<div class="scroll"><table><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${body.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const section = (title,body) => `<section class="card"><h2>${title}</h2>${body}</section>`;
+const titles = { role:"Respondent profile", purpose:"Main purpose of borrowing", source:"First source of capital", decider:"How the decision is made", posture:"Comfortable level of debt", barrier:"Main barrier to borrowing" };
+
 function render(){
+  charts.forEach(c=>c.destroy()); charts = [];
   const N = rows.length;
-  if (!N) return $("report").innerHTML = card("No responses yet","<p>Share your survey link, then press Refresh.</p>");
+  if (!N) return $("report").innerHTML = section("No responses yet","<p>Share your survey link, then press Refresh.</p>");
   const Q = Object.fromEntries(QUESTIONS.map(q=>[q.id,q]));
-  const means = Object.entries(Q.ratings.scale).map(([k,t])=>[t, rows.reduce((s,r)=>s+r[k],0)/N]).sort((x,y)=>y[1]-x[1]);
-  const C = Object.fromEntries(QUESTIONS.filter(q=>q.o).map(q=>[q.id,count(rows,q)]));
-  const say = id => `<b>${lead(C[id])}</b> (${pct(C[id][0][1])}${C[id].filter(x=>x[1]===C[id][0][1]).length>1?" each":""})`;
-  const byRole = Q.role.o.map(role=>{ const g = rows.filter(r=>r.role===role); if(!g.length) return ""; const c = count(g,Q.source); return `<li>${role} (n=${g.length}): ${lead(c)}</li>`; }).join("");
-  const analysis = `<ul><li>Most common first source of capital: ${say("source")}.</li>
-    <li>Most common purpose: ${say("purpose")}.</li>
-    <li>Most common way of deciding: ${say("decider")}.</li>
-    <li>Most common debt comfort level: ${say("posture")}.</li>
-    <li>Highest rated factor: <b>${means[0][0]}</b> (${means[0][1].toFixed(2)} of 5). Lowest: <b>${means.at(-1)[0]}</b> (${means.at(-1)[1].toFixed(2)}).</li>
-    <li>Most common barrier: ${say("barrier")}.</li></ul><p>First source by respondent type:</p><ul>${byRole}</ul>`;
-  const conclusion = `${N<30?`<p><b>Preliminary:</b> only ${N} response(s). Aim for at least 30 before reporting these.</p>`:""}
-    <p>Among these ${N} respondents, the leading first choice for capital is ${lead(C.source)}. ${means[0][0]} received the highest average importance, and the most reported barrier answer is ${lead(C.barrier)}. The usual decision process is: ${lead(C.decider).toLowerCase()}.</p>
-    <p>Suggested action: lenders and advisers serving this group should address ${means[0][0].toLowerCase()} first and explain it clearly before a borrower commits.</p>
-    <p>These findings describe the people who answered and may not apply to the wider population.</p>`;
-  $("report").innerHTML = card(`${N} response(s): analysis`, analysis) + card("Conclusions", conclusion)
-    + card("Factor importance (average of 5)", means.map(([t,m])=>bar(t,m.toFixed(2),m*20)).join(""))
-    + QUESTIONS.filter(q=>q.o).map(q=>card(q.q, C[q.id].map(([o,v])=>bar(o,`${v} (${pct(v)})`,v/N*100)).join(""))).join("")
-    + card("Comments", "<ul>"+rows.filter(r=>r.comment).map(r=>`<li>${esc(r.comment)}</li>`).join("")+"</ul>");
+  const C = Object.fromEntries(Object.keys(titles).map(id=>[id,count(rows,Q[id])]));
+  const F = Object.entries(Q.ratings.scale).map(([k,t])=>({ k, t, m:avg(rows,k), high:rows.filter(r=>r[k]>=4).length })).sort((x,y)=>y.m-x.m);
+  const best = F.filter(f=>f.m===F[0].m).map(f=>f.t.toLowerCase()).join(" and ");
+  const share = id => `${esc(lead(C[id]).toLowerCase())} (${C[id][0][1]} of ${N}, ${pct(C[id][0][1])}${C[id].filter(x=>x[1]===C[id][0][1]).length>1?" each":""})`;
+  const roles = Q.role.o.map(role=>[role, rows.filter(r=>r.role===role)]).filter(x=>x[1].length);
+  let fig = 0;
+  const figure = (id,title) => `<figure><figcaption>Figure ${++fig}. ${title}</figcaption><div class="chart"><canvas id="ch_${id}" role="img" aria-label="${title}"></canvas></div></figure>`;
+  const freq = id => figure(id,titles[id]) + table(["Answer","Frequency","Percent"], C[id].map(([o,v])=>[o,v,pct(v)]));
+
+  $("report").innerHTML =
+    `<p>Total responses: ${N}. Report date: ${new Date().toLocaleDateString("en-PH",{dateStyle:"long"})}.</p>` +
+    (N<30 ? `<p><b>Preliminary results.</b> Fewer than 30 responses have been collected, so percentages can change considerably.</p>` : "") +
+    section("1. Profile of respondents", `<p>The largest respondent group is ${share("role")}.</p>` + freq("role")) +
+    section("2. Sources and purpose of capital", `<p>The most frequent first source of capital is ${share("source")}. The most frequent purpose is ${share("purpose")}.</p>` + freq("source") + freq("purpose")) +
+    section("3. Decision process and debt level", `<p>On how decisions are made, the most frequent answer is ${share("decider")}. On comfortable debt level, it is ${share("posture")}.</p>` + freq("decider") + freq("posture")) +
+    section("4. Factors that influence borrowing", `<p>Respondents rated each factor from 1 (not important) to 5 (very important). The highest mean is for ${esc(best)} (${F[0].m.toFixed(2)}), and the lowest is for ${esc(F.at(-1).t.toLowerCase())} (${F.at(-1).m.toFixed(2)}).</p>` +
+      figure("factors","Mean importance of each factor") + table(["Factor","Mean","Rated 4 or 5"], F.map(f=>[f.t,f.m.toFixed(2),pct(f.high)]))) +
+    section("5. Barriers", `<p>The most frequent answer on what stops respondents from borrowing is ${share("barrier")}.</p>` + freq("barrier")) +
+    section("6. Comparison by respondent type", `<p>Groups with few respondents should not be compared with confidence.</p>` +
+      table(["Group","n","Most frequent first source",...F.map(f=>f.t)], roles.map(([role,g])=>[role,g.length,lead(count(g,Q.source)),...F.map(f=>avg(g,f.k).toFixed(2))]))) +
+    section("7. Conclusions and recommendations", `<ol>
+      <li>Among those surveyed, the leading first source of capital is ${share("source")}.</li>
+      <li>In the ratings, ${esc(best)} ranked highest. Information given to borrowers should explain this clearly.</li>
+      <li>The leading answer on barriers is ${share("barrier")}. Lenders and advisers can use this to decide what to review first.</li>
+      <li>These results describe only the people who answered. A larger, randomly selected sample is needed before applying them to a wider population.</li></ol>`) +
+    section("Comments from respondents", rows.some(r=>r.comment) ? "<ul>"+rows.filter(r=>r.comment).map(r=>`<li>${esc(r.comment)}</li>`).join("")+"</ul>" : "<p>No comments yet.</p>");
+
+  const draw = (id,labels,data,max) => charts.push(new Chart($("ch_"+id), { type:"bar",
+    data:{ labels, datasets:[{ data, backgroundColor:"#1f4e79", maxBarThickness:24 }] },
+    options:{ indexAxis:"y", animation:false, maintainAspectRatio:false, plugins:{ legend:{ display:false } },
+      scales:{ x:{ beginAtZero:true, max, ticks:max?{}:{ precision:0 }, title:{ display:true, text:max?"Mean rating":"Number of responses" } }, y:{ grid:{ display:false } } } } }));
+  Object.keys(titles).forEach(id=>draw(id, C[id].map(x=>x[0]), C[id].map(x=>x[1])));
+  draw("factors", F.map(f=>f.t), F.map(f=>+f.m.toFixed(2)), 5);
 }
 async function load(){
   const { data:{ session } } = await db.auth.getSession();
@@ -73,4 +92,3 @@ $("csv").onclick = () => {
 };
 load();
 </script></body></html>
- 
