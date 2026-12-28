@@ -1,0 +1,25 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;600&display=swap");
+:root{--ink:#10353a;--paper:#eef5f2;--card:#fff;--line:#d3e2dc;--teal:#13766b;--gold:#f0b44c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:40px 18px}
+main.wide{max-width:900px}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(1.8rem,6vw,2.7rem);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:20px}
+.in{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateX(16px)}}
+.track{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:24px}
+.track i{display:block;height:100%;background:var(--gold);transition:width .45s ease}
+label.opt{display:flex;gap:12px;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;margin:9px 0;cursor:pointer;transition:.2s}
+label.opt:hover{border-color:var(--teal)}label.opt:has(:checked){background:#dff1eb;border-color:var(--teal)}
+input,textarea{font:inherit;accent-color:var(--teal)}
+textarea,.field{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;margin:6px 0}
+.scale{display:flex;gap:6px;margin:6px 0 18px}.scale label{flex:1;text-align:center;cursor:pointer}
+.scale input{position:absolute;opacity:0}.scale span{display:block;padding:9px;border:1.5px solid var(--line);border-radius:10px}
+.scale :checked+span{background:var(--teal);color:#fff}.scale :focus-visible+span{outline:3px solid var(--gold)}
+button{font:600 1rem Figtree,system-ui,sans-serif;border:0;border-radius:99px;padding:12px 24px;background:var(--ink);color:#fff;cursor:pointer}
+button.ghost{background:none;color:var(--ink);border:1.5px solid var(--line)}button:disabled{opacity:.5}
+.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px}
+.bar{margin:10px 0}.bar div{display:flex;justify-content:space-between;gap:12px}.bar .track{margin-top:3px}.bar i{background:var(--teal)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

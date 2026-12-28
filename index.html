@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Borrowing decisions survey</title><link rel="stylesheet" href="style.css"></head><body>
+<main>
+<h1>How do you make decisions on borrowing?</h1>
+<p>A short, anonymous survey on how people raise capital. It takes about 2 minutes. Your answers are used only for research.</p>
+<div class="track"><i id="prog"></i></div>
+<form class="card" id="form"><div id="step"></div><p id="msg" role="alert"></p>
+<div class="row"><button type="button" class="ghost" id="back">Back</button><button id="next">Next</button></div></form>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id), a = {};
+let n = 0;
+function show(){
+  const s = QUESTIONS[n];
+  let h = `<h2>${s.q}</h2>`;
+  if (s.o) h += s.o.map(o=>`<label class="opt"><input type="radio" name="${s.id}" value="${o}" required ${a[s.id]===o?"checked":""}>${o}</label>`).join("");
+  else if (s.scale) h += "<p>1 = not important, 5 = very important</p>" + Object.entries(s.scale).map(([k,t])=>`<b>${t}</b><div class="scale">${[1,2,3,4,5].map(v=>`<label><input type="radio" name="${k}" value="${v}" required ${a[k]==v?"checked":""}><span>${v}</span></label>`).join("")}</div>`).join("");
+  else h += `<textarea name="${s.id}" rows="4" maxlength="500"></textarea>`;
+  $("step").innerHTML = h; $("step").className = ""; void $("step").offsetWidth; $("step").className = "in";
+  if (s.text) $("step").querySelector("textarea").value = a[s.id] || "";
+  $("back").hidden = !n; $("next").textContent = n === QUESTIONS.length-1 ? "Send answers" : "Next";
+  $("prog").style.width = (n / QUESTIONS.length * 100) + "%"; $("msg").textContent = "";
+}
+const save = () => new FormData($("form")).forEach((v,k)=> a[k] = k.startsWith("r_") ? +v : v);
+$("back").onclick = () => { save(); n--; show(); };
+$("form").onsubmit = async e => {
+  e.preventDefault(); save();
+  if (n < QUESTIONS.length-1) { n++; return show(); }
+  $("next").disabled = true;
+  const { error } = await db.from("responses").insert(a);
+  if (error) { $("next").disabled = false; $("msg").textContent = "Your answers weren’t sent. Check your connection and try again."; return; }
+  $("prog").style.width = "100%";
+  $("form").innerHTML = '<h2 class="in">Answers sent. Thank you!</h2>';
+};
+show();
+</script></body></html>
