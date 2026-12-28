@@ -9,7 +9,7 @@ p{@apply my-3 text-sm leading-relaxed}ol{@apply list-decimal space-y-2 pl-5 text
 .side{@apply mx-auto flex w-full max-w-sm flex-col justify-center px-4 py-8}
 .logo{@apply mb-5 flex justify-center}.logo i{@apply h-8 w-8 rounded-full}.logo i+i{@apply -ml-3 mt-2}
 .logo i:first-child{background:#c9b2ee}.logo i+i{background:rgba(247,190,226,.8)}
-.art{@apply relative hidden overflow-hidden rounded-3xl md:block;background:url("art.jpg") center/cover,radial-gradient(circle at 38% 40%,rgba(201,178,238,.95) 0 22%,transparent 48%),radial-gradient(circle at 66% 58%,rgba(247,190,226,.9) 0 18%,transparent 46%),radial-gradient(circle at 70% 18%,#fff,transparent 45%),linear-gradient(165deg,#f4f4f5,#a1a1aa 72%,#52525b)}
+.art{@apply relative hidden overflow-hidden rounded-3xl md:block;}
 .glass{@apply absolute inset-x-3 bottom-3 rounded-2xl border border-white/30 p-4 text-sm text-white backdrop-blur-xl;background:rgba(24,24,27,.35)}
 .back{@apply absolute -left-1 -top-1 z-10 flex h-14 w-14 items-center justify-center rounded-full bg-neutral-100 text-xl text-neutral-500;box-shadow:0 0 0 8px #fff}
 label{@apply text-xs font-medium text-neutral-900}
@@ -33,22 +33,37 @@ figure{@apply mt-5}figcaption{@apply mb-2 text-xs font-medium}.chart{@apply rela
 [hidden]{display:none!important}
 @media print{body{background:#fff}.row{display:none}figure,table,.stat{break-inside:avoid}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{background:radial-gradient(30rem 30rem at 8% 12%,rgba(201,178,238,.65),transparent 70%),radial-gradient(30rem 30rem at 92% 88%,rgba(247,190,226,.6),transparent 70%),linear-gradient(rgba(24,24,27,.08) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(24,24,27,.08) 1px,transparent 1px) 0 0/32px 32px,#ececef;background-attachment:fixed}
+.split{@apply relative;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.side{background-image:linear-gradient(rgba(24,24,27,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(24,24,27,.04) 1px,transparent 1px);background-size:28px 28px}
+.back{left:.5rem;top:.5rem}@media(min-width:768px){#login .back{left:50%}.to-login{left:auto;right:.5rem}}
+.to-login{left:auto;right:.5rem}
+.art{background:radial-gradient(circle at 20% 20%,#c9b2ee,transparent 50%),radial-gradient(circle at 85% 45%,#f7bee2,transparent 50%),radial-gradient(circle at 25% 85%,#bfe8da,transparent 50%),#f3eefc}
+.art svg{width:28px;height:28px;flex:none}
+.fc{@apply absolute flex items-center gap-3 rounded-2xl border border-white px-5 py-4 text-sm font-semibold text-neutral-900 shadow-xl backdrop-blur-xl;background:rgba(255,255,255,.45);animation:float 6s ease-in-out infinite}
+.f1{left:8%;top:13%}.f2{right:8%;top:24%;animation-delay:-1s}.f3{left:13%;top:39%;animation-delay:-2s}.f4{right:10%;top:52%;animation-delay:-3s}.f5{left:9%;top:66%;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-9px)}}
+.art .glass{@apply flex items-center gap-4 border-white text-neutral-900;background:rgba(255,255,255,.6)}
+@media(max-width:767px){.art{display:block}.fc{display:none}.art .glass{position:static}}
 </style></head><body>
-<main><div class="split"><div class="side"><div class="logo" aria-hidden="true"><i></i><i></i></div>
+<main><div class="split"><a class="back to-login" href="admin.html" aria-label="Admin sign in">&rarr;</a><div class="side"><div class="logo" aria-hidden="true"><i></i><i></i></div>
 <h1 class="text-center">How do you make decisions on borrowing?</h1>
 <p class="text-center">A short, anonymous survey about raising capital.</p>
 <p id="count"></p><div class="track"><i id="prog"></i></div>
 <form id="form"><div id="step"></div><p id="msg" role="alert"></p>
 <div class="row"><button type="button" class="ghost" id="back">Back</button><button id="next">Next</button></div></form></div>
-<div class="art" aria-hidden="true"><div class="glass">Your answers are anonymous. It takes about 2 minutes.</div></div></div></main>
+<div class="art"><div class="fc f1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><span>Interest</span></div><div class="fc f2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg><span>Repayment</span></div><div class="fc f3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Speed</span></div><div class="fc f4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg><span>Collateral</span></div><div class="fc f5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z"/></svg><span>Risk</span></div><div class="glass" id="live" aria-live="polite"></div></div></div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id), a = {};
 let n = 0;
+const TIPS = {role:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0"/></svg>','Your role shapes how you borrow.'],purpose:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>','What is the money for?'],source:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-6 9 6zM5 10v8M10 10v8M14 10v8M19 10v8M3 21h18"/></svg>','Where the capital comes from first.'],decider:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-8 12-8 12 0M16 5a3 3 0 0 1 0 6M17 14c3 1 4 3 4 6"/></svg>','Who has a say in the decision.'],posture:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0M12 15l4-5"/></svg>','How much debt feels comfortable.'],ratings:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 3 6 6 1-4.5 4 1 7-5.500-3-5.500 3 1-7L3 10l6-1z"/></svg>','What weighs most when you decide.'],barrier:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z"/></svg>','What holds you back from borrowing.'],comment:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v12H9l-5 4z"/></svg>','Add anything in your own words.'],done:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>','Done. Your answers were sent.']};
+const tip = id => $("live").innerHTML = TIPS[id][0] + `<span>${TIPS[id][1]}</span>`;
 function show(){
   const s = QUESTIONS[n];
+  tip(s.id);
   let h = `<h2>${s.q}</h2>`;
   if (s.o) h += s.o.map(o=>`<label class="opt"><input type="radio" name="${s.id}" value="${o}" required ${a[s.id]===o?"checked":""}>${o}</label>`).join("");
   else if (s.scale) h += "<p>1 = not important, 5 = very important</p>" + Object.entries(s.scale).map(([k,t])=>`<b>${t}</b><div class="scale">${[1,2,3,4,5].map(v=>`<label><input type="radio" name="${k}" value="${v}" required ${a[k]==v?"checked":""}><span>${v}</span></label>`).join("")}</div>`).join("");
@@ -68,6 +83,7 @@ $("form").onsubmit = async e => {
   const { error } = await db.from("responses").insert(a);
   if (error) { $("next").disabled = false; $("msg").textContent = "Your answers weren’t sent. Check your connection and try again."; return; }
   $("prog").style.width = "100%";
+  tip("done");
   $("form").innerHTML = '<h2 class="in">Answers sent. Thank you!</h2>';
 };
 show();
