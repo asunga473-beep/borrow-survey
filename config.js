@@ -1,6 +1,6 @@
 // Paste your two Supabase values here. The publishable (anon) key is safe to be public.
-const SUPABASE_URL = "https://hlvxrgwiinrzxzjbutgr.supabase.co";
-const SUPABASE_KEY = "sb_publishable_xRlwKGDlMYQl5M6IFBVP6A_bh9z-jBq";
+const SUPABASE_URL = "https://gybdbjbfzbnipxajcdjx.supabase.co";
+const SUPABASE_KEY = "sb_publishable_g7Iqinw6nf4cp94-veM68w_jpXRHaJB";
 
 const QUESTIONS = [
   { id:"role", q:"Which best describes you?", o:["Business owner","Finance officer or manager","Public or institutional manager","Individual or household","Student"] },
